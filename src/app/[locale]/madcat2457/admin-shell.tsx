@@ -5,7 +5,7 @@ import { logout } from "./actions";
 
 export const DESK = "madcat2457";
 
-/** Shared admin header: section tabs (Messages · Cards) and log out. */
+/** Shared admin header: section tabs (Messages · Cards · Finance) and log out. */
 export function AdminShell({
   locale,
   active,
@@ -14,7 +14,7 @@ export function AdminShell({
   children,
 }: {
   locale: string;
-  active: "messages" | "cards";
+  active: "messages" | "cards" | "finance";
   title: string;
   wide?: boolean;
   children: ReactNode;
@@ -22,6 +22,7 @@ export function AdminShell({
   const tabs = [
     { id: "messages", label: "Messages", to: `/${locale}/${DESK}` },
     { id: "cards", label: "Cards", to: `/${locale}/${DESK}/cards` },
+    { id: "finance", label: "Finance", to: `/${locale}/${DESK}/finance` },
   ] as const;
 
   return (
