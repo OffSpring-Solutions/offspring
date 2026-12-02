@@ -99,7 +99,7 @@ export async function addFinanceEntry(form: FormData): Promise<{ ok: true } | { 
   const gate = await desk();
   if (!gate.supabase) return { ok: false, error: gate.error };
   const parsed = entryFields(form);
-  if ("error" in parsed) return { ok: false, error: parsed.error };
+  if ("error" in parsed) return { ok: false, error: parsed.error ?? "Could not read that entry." };
   const { error } = await gate.supabase.from("finance_entries").insert(parsed.row);
   if (error) return { ok: false, error: "Could not save that entry. Run supabase/finance.sql in the Supabase SQL editor, then try again." };
   refresh();
@@ -112,7 +112,7 @@ export async function updateFinanceEntry(form: FormData): Promise<{ ok: true } |
   const id = String(form.get("id") ?? "");
   if (!ID.test(id)) return { ok: false, error: "That entry could not be found." };
   const parsed = entryFields(form);
-  if ("error" in parsed) return { ok: false, error: parsed.error };
+  if ("error" in parsed) return { ok: false, error: parsed.error ?? "Could not read that entry." };
   const { error } = await gate.supabase.from("finance_entries").update(parsed.row).eq("id", id);
   if (error) return { ok: false, error: "Could not update that entry." };
   refresh();
@@ -147,7 +147,7 @@ export async function saveFinanceSubscription(form: FormData): Promise<{ ok: tru
   const gate = await desk();
   if (!gate.supabase) return { ok: false, error: gate.error };
   const parsed = subscriptionFields(form);
-  if ("error" in parsed) return { ok: false, error: parsed.error };
+  if ("error" in parsed) return { ok: false, error: parsed.error ?? "Could not read that subscription." };
   const id = String(form.get("id") ?? "");
   const query = ID.test(id)
     ? gate.supabase.from("finance_subscriptions").update(parsed.row).eq("id", id)

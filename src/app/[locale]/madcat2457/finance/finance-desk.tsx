@@ -90,7 +90,7 @@ function taka(amount: number, deduct = false) {
 }
 
 function slicesFor(books: Books) {
-  const slices = [
+  const slices: { name: string; amount: number; color: string }[] = [
     { name: "Project costs", amount: books.projectCosts, color: SLICE.project },
     { name: "Food", amount: books.food, color: SLICE.food },
     { name: "Transport", amount: books.transport, color: SLICE.transport },
