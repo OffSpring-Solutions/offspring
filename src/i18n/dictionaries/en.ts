@@ -23,7 +23,7 @@ const en = {
       "Offspring Solutions is a Government-licensed company in Uttara, Dhaka, delivering software development, IT products, machinery supply, installation and civil works across Bangladesh.",
     contactTitle: "Contact & Free Quote",
     contactDescription:
-      "Request a free quotation from Offspring Solutions for software, websites, IT products, machinery supply or installation. Call +880 1627-276727, WhatsApp or email offspringbd@gmail.com.",
+      "Request a free quotation from Offspring Solutions for software, websites, IT products, machinery supply or installation. Call +880 1627-276727, WhatsApp or email info@offspringbd.com.",
   },
   nav: {
     solutions: "Solutions",
@@ -396,7 +396,8 @@ reach: {
     details: {
       title: "Reach us directly",
       emailLabel: "Email",
-      email: "offspringbd@gmail.com",
+      email: "info@offspringbd.com",
+      emailAlt: "offspringbd@gmail.com",
       phoneLabel: "Phone / WhatsApp",
       phone: "+880 1627-276727",
       officeLabel: "Office",

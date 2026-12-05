@@ -16,7 +16,10 @@ export const company = {
   country: "Bangladesh",
   /** International format, digits only (no +), used for WhatsApp links. */
   whatsapp: "8801627276727",
-  email: "offspringbd@gmail.com",
+  /** Main company address (used for mailto links, search data and first on quotations). */
+  email: "info@offspringbd.com",
+  /** Second address, shown beside the main one. */
+  emailAlt: "offspringbd@gmail.com",
   /** For tel: links (no spaces). */
   phone: "+8801627276727",
   /** How the number is shown on the site. */

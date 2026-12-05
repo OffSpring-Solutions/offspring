@@ -2,9 +2,9 @@
 
 /* ───────────────────────── Brand tokens ───────────────────────── */
 @theme {
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-bangla: var(--font-bangla), var(--font-geist), sans-serif;
+  --font-sans: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-brand-mono), ui-monospace, monospace;
+  --font-bangla: var(--font-bangla), var(--font-brand), sans-serif;
 
   /* Surfaces (light, like Apple / Stripe) */
   --color-canvas: #ffffff;
@@ -187,6 +187,11 @@ html[lang="bn"] body { font-family: var(--font-bangla); }
 @keyframes wa-ring { 0% { transform: scale(1); opacity: .45; } 100% { transform: scale(1.65); opacity: 0; } }
 .wa-ring { background: #25D366; animation: wa-ring 2.8s cubic-bezier(.22,1,.36,1) infinite; }
 .wa-ring-2 { animation-delay: 1.4s; }
+
+/* Brand type: main headings lean slightly (Barlow italic); body text stays upright.
+   Small right padding stops the italic overhang being clipped on gradient text. */
+h1, h2 { font-style: italic; }
+h1.text-gradient, h2.text-gradient, h1 .text-signal-gradient, h2 .text-signal-gradient, .text-gradient-light { padding-right: 0.08em; }
 
 /* Scroll reveal */
 .reveal { opacity: 0; transform: translate3d(0, 20px, 0); transition: opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1); }

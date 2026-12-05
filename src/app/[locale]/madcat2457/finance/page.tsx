@@ -3,6 +3,7 @@ import { AdminShell } from "../admin-shell";
 import { LoginForm } from "../login-form";
 import { FinanceDesk } from "./finance-desk";
 import { FinanceLock } from "./lock-form";
+import { FinanceTabs } from "./guard";
 import { isDeskAuthed, isFinanceAuthed } from "@/lib/admin-session";
 import { getFinance } from "@/lib/finance";
 
@@ -43,6 +44,7 @@ export default async function FinancePage({
 
   return (
     <AdminShell locale={locale} active="finance" title="Finance" wide>
+      <FinanceTabs locale={locale} active="ledger" />
       <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-fg-muted">
         The first card is the company total, every month added together. Under it is only the month you select. Profit is what the projects earn. Savings is what remains after the monthly costs.
       </p>

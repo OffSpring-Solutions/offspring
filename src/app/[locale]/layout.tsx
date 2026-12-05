@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Hind_Siliguri } from "next/font/google";
+import { Barlow, Hind_Siliguri, IBM_Plex_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { enabledLocales, isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { brand, seoKeywords, siteUrl } from "@/config/site";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+/** Brand fonts — change them here (and only here). */
+const brandSans = Barlow({ subsets: ["latin"], weight: ["400", "500", "600", "700"], style: ["normal", "italic"], variable: "--font-brand", display: "swap" });
+const brandMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-brand-mono", display: "swap" });
 const bangla = Hind_Siliguri({
   subsets: ["bengali"],
   weight: ["400", "500", "600", "700"],
@@ -73,7 +74,7 @@ export default async function LocaleLayout({
   if (!isLocale(locale) || !enabledLocales.includes(locale)) notFound();
 
   return (
-    <html lang={locale} className={`${geist.variable} ${geistMono.variable} ${bangla.variable}`}>
+    <html lang={locale} className={`${brandSans.variable} ${brandMono.variable} ${bangla.variable}`}>
       <body className="min-h-dvh overflow-x-hidden">{children}</body>
     </html>
   );

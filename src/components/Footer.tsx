@@ -109,6 +109,9 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             <ContactLine icon="mail" href={`mailto:${company.email}`}>
               {d.email}
             </ContactLine>
+            <ContactLine icon="mail" href={`mailto:${company.emailAlt}`}>
+              {d.emailAlt}
+            </ContactLine>
             <ContactLine icon="call" href={`tel:${company.phone}`}>
               {d.phone}
             </ContactLine>

@@ -46,8 +46,11 @@ export function ContactDetails({ d, id = "details" }: { d: Dictionary["contact"]
 
       <dl className="mt-6 grid gap-5">
         <Row icon="mail" label={d.emailLabel}>
-          <a href={`mailto:${company.email}`} className="hover:text-signal">
+          <a href={`mailto:${company.email}`} className="block hover:text-signal">
             {d.email}
+          </a>
+          <a href={`mailto:${company.emailAlt}`} className="block hover:text-signal">
+            {d.emailAlt}
           </a>
         </Row>
         <Row icon="call" label={d.phoneLabel}>

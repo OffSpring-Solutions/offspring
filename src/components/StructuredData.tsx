@@ -45,7 +45,7 @@ export function StructuredData({ locale }: { locale: string }) {
         "@type": "ContactPoint",
         contactType: "sales",
         telephone: company.phone,
-        email: company.email,
+        email: [company.email, company.emailAlt],
         areaServed: "BD",
         availableLanguage: ["English", "Bengali"],
       },
